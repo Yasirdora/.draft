@@ -8,7 +8,7 @@
 | This edition | `spec-1.1-review.1` |
 | Editor | Yasir Dora |
 | Review period | 15 December 2026 to 13 February 2027 |
-| Comments | [Issues](https://github.com/Yasirdora/draft-format/issues) in this repository |
+| Comments | [Issues](https://github.com/Yasirdora/.draft/issues) in this repository |
 | Licence | Apache License 2.0 ([LICENSE](../LICENSE)) |
 
 ## Abstract
