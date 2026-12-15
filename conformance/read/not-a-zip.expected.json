@@ -1,0 +1,8 @@
+{
+  "case": "read/not-a-zip",
+  "requirements": [
+    "RCG-1"
+  ],
+  "outcome": "refuse",
+  "refusal": "not-a-draft"
+}

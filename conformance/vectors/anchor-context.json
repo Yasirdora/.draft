@@ -1,0 +1,42 @@
+{
+  "requirements": [
+    "ANC-2"
+  ],
+  "vectors": [
+    {
+      "text": "The kettle screams. Mara doesn’t move.",
+      "start": 20,
+      "end": 37,
+      "prefix": "kettle screams. ",
+      "suffix": "."
+    },
+    {
+      "text": "The quick brown foxes jump over it",
+      "start": 22,
+      "end": 26,
+      "prefix": "brown foxes ",
+      "suffix": " over it"
+    },
+    {
+      "text": "Unbroken",
+      "start": 2,
+      "end": 4,
+      "prefix": "Un",
+      "suffix": "oken"
+    },
+    {
+      "text": "A",
+      "start": 0,
+      "end": 1,
+      "prefix": "",
+      "suffix": ""
+    },
+    {
+      "text": "Tabs\tand\nlines around the words here",
+      "start": 14,
+      "end": 19,
+      "prefix": "Tabs\tand\nlines",
+      "suffix": "nd the words"
+    }
+  ]
+}

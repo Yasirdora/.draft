@@ -1,0 +1,61 @@
+{
+  "case": "read/parts",
+  "requirements": [
+    "PRE-1",
+    "ORG-1",
+    "HIS-3"
+  ],
+  "outcome": "open",
+  "readOnly": false,
+  "diagnostics": [],
+  "document": {
+    "script": {
+      "titlePage": [],
+      "elements": [
+        {
+          "id": "1",
+          "type": "scene",
+          "text": "INT. HALL - DAY"
+        },
+        {
+          "id": "2",
+          "type": "action",
+          "text": "Quiet."
+        }
+      ],
+      "nextId": "3"
+    },
+    "parts": [
+      {
+        "path": "ext/com.example/b.json",
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "size": 2,
+        "damaged": false
+      },
+      {
+        "path": "ext/com.example/été.txt",
+        "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+        "size": 1,
+        "damaged": false
+      },
+      {
+        "path": "origin/source.fdx",
+        "sha256": "4ebe084ff274e4a7df89fdb01edd9acc1b4341cd1be7d9fe7728b5b32810048f",
+        "size": 34,
+        "damaged": false
+      },
+      {
+        "path": "origin/source.fountain",
+        "sha256": "6d5a6edd38c9dbac6ffc3084bfc7ab1a1ae8dab5d0872d5df3ec65ad9d2676d2",
+        "size": 24,
+        "damaged": false
+      },
+      {
+        "path": "revisions.json",
+        "sha256": "932a13940be449fae4ecc31792f33d41984be2548d405f608e4ee60edc10f4c1",
+        "size": 12,
+        "damaged": false
+      }
+    ]
+  }
+}

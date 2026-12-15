@@ -1,0 +1,695 @@
+{
+  "suite": "Draft Screenplay Format conformance suite",
+  "edition": "1.1-review.1",
+  "specification": "spec/draft-1.1.md",
+  "cases": [
+    {
+      "id": "read/sample",
+      "kind": "read",
+      "input": "read/sample.draft",
+      "expected": "read/sample.expected.json",
+      "requirements": [
+        "JSON-2",
+        "SCR-1",
+        "NOTE-1",
+        "ANC-4"
+      ]
+    },
+    {
+      "id": "read/no-notes-no-title",
+      "kind": "read",
+      "input": "read/no-notes-no-title.draft",
+      "expected": "read/no-notes-no-title.expected.json",
+      "requirements": [
+        "MAN-1",
+        "SCR-1"
+      ]
+    },
+    {
+      "id": "read/everything",
+      "kind": "read",
+      "input": "read/everything.draft",
+      "expected": "read/everything.expected.json",
+      "requirements": [
+        "SCR-1",
+        "RUN-1",
+        "NOTE-1",
+        "ANC-4"
+      ]
+    },
+    {
+      "id": "read/must-preserve",
+      "kind": "read",
+      "input": "read/must-preserve.draft",
+      "expected": "read/must-preserve.expected.json",
+      "requirements": [
+        "PRE-1",
+        "PRE-2",
+        "ENT-2"
+      ]
+    },
+    {
+      "id": "read/parts",
+      "kind": "read",
+      "input": "read/parts.draft",
+      "expected": "read/parts.expected.json",
+      "requirements": [
+        "PRE-1",
+        "ORG-1",
+        "HIS-3"
+      ]
+    },
+    {
+      "id": "read/damaged-carried",
+      "kind": "read",
+      "input": "read/damaged-carried.draft",
+      "expected": "read/damaged-carried.expected.json",
+      "requirements": [
+        "PRE-4",
+        "REC-2"
+      ]
+    },
+    {
+      "id": "read/empty",
+      "kind": "read",
+      "input": "read/empty.draft",
+      "expected": "read/empty.expected.json",
+      "requirements": [
+        "SCR-1"
+      ]
+    },
+    {
+      "id": "read/development",
+      "kind": "read",
+      "input": "read/development.draft",
+      "expected": "read/development.expected.json",
+      "requirements": [
+        "PRD-1"
+      ]
+    },
+    {
+      "id": "read/prepared",
+      "kind": "read",
+      "input": "read/prepared.draft",
+      "expected": "read/prepared.expected.json",
+      "requirements": [
+        "PRD-1"
+      ]
+    },
+    {
+      "id": "read/issued",
+      "kind": "read",
+      "input": "read/issued.draft",
+      "expected": "read/issued.expected.json",
+      "requirements": [
+        "PRD-1",
+        "REV-3"
+      ]
+    },
+    {
+      "id": "read/omission",
+      "kind": "read",
+      "input": "read/omission.draft",
+      "expected": "read/omission.expected.json",
+      "requirements": [
+        "PRD-4"
+      ]
+    },
+    {
+      "id": "read/production-unknown",
+      "kind": "read",
+      "input": "read/production-unknown.draft",
+      "expected": "read/production-unknown.expected.json",
+      "requirements": [
+        "PRD-6"
+      ]
+    },
+    {
+      "id": "read/page-words-german",
+      "kind": "read",
+      "input": "read/page-words-german.draft",
+      "expected": "read/page-words-german.expected.json",
+      "requirements": [
+        "PW-1"
+      ]
+    },
+    {
+      "id": "read/outside-edit",
+      "kind": "read",
+      "input": "read/outside-edit.draft",
+      "expected": "read/outside-edit.expected.json",
+      "requirements": [
+        "MAN-7"
+      ]
+    },
+    {
+      "id": "read/damaged-notes",
+      "kind": "read",
+      "input": "read/damaged-notes.draft",
+      "expected": "read/damaged-notes.expected.json",
+      "requirements": [
+        "REC-1",
+        "JSON-2"
+      ]
+    },
+    {
+      "id": "read/damaged-script",
+      "kind": "read",
+      "input": "read/damaged-script.draft",
+      "expected": "read/damaged-script.expected.json",
+      "requirements": [
+        "FTN-3",
+        "ANC-4",
+        "REC-1"
+      ],
+      "requires": [
+        "rendition-recovery"
+      ]
+    },
+    {
+      "id": "read/damaged-script-and-notes",
+      "kind": "read",
+      "input": "read/damaged-script-and-notes.draft",
+      "expected": "read/damaged-script-and-notes.expected.json",
+      "requirements": [
+        "FTN-3",
+        "REC-1"
+      ],
+      "requires": [
+        "rendition-recovery"
+      ]
+    },
+    {
+      "id": "read/no-script",
+      "kind": "read",
+      "input": "read/no-script.draft",
+      "expected": "read/no-script.expected.json",
+      "requirements": [
+        "REC-1"
+      ]
+    },
+    {
+      "id": "read/crc-damaged-notes",
+      "kind": "read",
+      "input": "read/crc-damaged-notes.draft",
+      "expected": "read/crc-damaged-notes.expected.json",
+      "requirements": [
+        "REC-1",
+        "ZIP-1"
+      ]
+    },
+    {
+      "id": "read/truncated",
+      "kind": "read",
+      "input": "read/truncated.draft",
+      "expected": "read/truncated.expected.json",
+      "requirements": [
+        "REC-1"
+      ],
+      "requires": [
+        "local-header-recovery"
+      ]
+    },
+    {
+      "id": "read/newer-minor",
+      "kind": "read",
+      "input": "read/newer-minor.draft",
+      "expected": "read/newer-minor.expected.json",
+      "requirements": [
+        "VER-1",
+        "REC-4"
+      ]
+    },
+    {
+      "id": "read/newer-major",
+      "kind": "read",
+      "input": "read/newer-major.draft",
+      "expected": "read/newer-major.expected.json",
+      "requirements": [
+        "VER-1"
+      ]
+    },
+    {
+      "id": "read/manifest-damaged",
+      "kind": "read",
+      "input": "read/manifest-damaged.draft",
+      "expected": "read/manifest-damaged.expected.json",
+      "requirements": [
+        "MAN-8"
+      ]
+    },
+    {
+      "id": "read/mimetype-wrong",
+      "kind": "read",
+      "input": "read/mimetype-wrong.draft",
+      "expected": "read/mimetype-wrong.expected.json",
+      "requirements": [
+        "MIME-2"
+      ]
+    },
+    {
+      "id": "read/mimetype-missing",
+      "kind": "read",
+      "input": "read/mimetype-missing.draft",
+      "expected": "read/mimetype-missing.expected.json",
+      "requirements": [
+        "MIME-2"
+      ]
+    },
+    {
+      "id": "read/unlisted-and-missing",
+      "kind": "read",
+      "input": "read/unlisted-and-missing.draft",
+      "expected": "read/unlisted-and-missing.expected.json",
+      "requirements": [
+        "MAN-6"
+      ]
+    },
+    {
+      "id": "read/duplicate-and-invalid-names",
+      "kind": "read",
+      "input": "read/duplicate-and-invalid-names.draft",
+      "expected": "read/duplicate-and-invalid-names.expected.json",
+      "requirements": [
+        "NAME-2",
+        "NAME-3"
+      ]
+    },
+    {
+      "id": "read/bomb",
+      "kind": "read",
+      "input": "read/bomb.draft",
+      "expected": "read/bomb.expected.json",
+      "requirements": [
+        "LIM-1",
+        "LIM-2"
+      ]
+    },
+    {
+      "id": "read/deflated-part",
+      "kind": "read",
+      "input": "read/deflated-part.draft",
+      "expected": "read/deflated-part.expected.json",
+      "requirements": [
+        "ZIP-1"
+      ]
+    },
+    {
+      "id": "read/anchor-moved-within",
+      "kind": "read",
+      "input": "read/anchor-moved-within.draft",
+      "expected": "read/anchor-moved-within.expected.json",
+      "requirements": [
+        "ANC-4",
+        "MAN-7"
+      ]
+    },
+    {
+      "id": "read/anchor-words-changed",
+      "kind": "read",
+      "input": "read/anchor-words-changed.draft",
+      "expected": "read/anchor-words-changed.expected.json",
+      "requirements": [
+        "ANC-4",
+        "MAN-7"
+      ]
+    },
+    {
+      "id": "read/anchor-moved-elsewhere",
+      "kind": "read",
+      "input": "read/anchor-moved-elsewhere.draft",
+      "expected": "read/anchor-moved-elsewhere.expected.json",
+      "requirements": [
+        "ANC-4",
+        "MAN-7"
+      ]
+    },
+    {
+      "id": "read/anchor-detached",
+      "kind": "read",
+      "input": "read/anchor-detached.draft",
+      "expected": "read/anchor-detached.expected.json",
+      "requirements": [
+        "ANC-4",
+        "MAN-7"
+      ]
+    },
+    {
+      "id": "read/not-a-draft",
+      "kind": "read",
+      "input": "read/not-a-draft.draft",
+      "expected": "read/not-a-draft.expected.json",
+      "requirements": [
+        "RCG-1"
+      ]
+    },
+    {
+      "id": "read/issued-empty-sets",
+      "kind": "read",
+      "input": "read/issued-empty-sets.draft",
+      "expected": "read/issued-empty-sets.expected.json",
+      "requirements": [
+        "PRD-1"
+      ]
+    },
+    {
+      "id": "read/script-identity",
+      "kind": "read",
+      "input": "read/script-identity.draft",
+      "expected": "read/script-identity.expected.json",
+      "requirements": [
+        "SID-1"
+      ]
+    },
+    {
+      "id": "read/script-identity-older-writer",
+      "kind": "read",
+      "input": "read/script-identity-older-writer.draft",
+      "expected": "read/script-identity-older-writer.expected.json",
+      "requirements": [
+        "SID-1",
+        "VER-1"
+      ]
+    },
+    {
+      "id": "read/script-identity-malformed",
+      "kind": "read",
+      "input": "read/script-identity-malformed.draft",
+      "expected": "read/script-identity-malformed.expected.json",
+      "requirements": [
+        "SID-3"
+      ]
+    },
+    {
+      "id": "read/page-words-german-again",
+      "kind": "read",
+      "input": "read/page-words-german-again.draft",
+      "expected": "read/page-words-german-again.expected.json",
+      "requirements": [
+        "PW-1"
+      ]
+    },
+    {
+      "id": "read/page-words-older-writer",
+      "kind": "read",
+      "input": "read/page-words-older-writer.draft",
+      "expected": "read/page-words-older-writer.expected.json",
+      "requirements": [
+        "PW-1",
+        "VER-1"
+      ]
+    },
+    {
+      "id": "read/page-words-malformed",
+      "kind": "read",
+      "input": "read/page-words-malformed.draft",
+      "expected": "read/page-words-malformed.expected.json",
+      "requirements": [
+        "PW-2"
+      ]
+    },
+    {
+      "id": "read/not-a-zip",
+      "kind": "read",
+      "input": "read/not-a-zip.draft",
+      "expected": "read/not-a-zip.expected.json",
+      "requirements": [
+        "RCG-1"
+      ]
+    },
+    {
+      "id": "write/sample",
+      "kind": "write",
+      "input": "write/sample.input.json",
+      "expected": "write/sample.draft",
+      "requirements": [
+        "DET-1",
+        "DET-2",
+        "DET-4",
+        "ENT-1",
+        "JSON-3",
+        "MAN-2",
+        "MAN-5",
+        "MIME-1",
+        "ZIP-4",
+        "NOTE-1",
+        "ANC-2"
+      ],
+      "profile": "canonical"
+    },
+    {
+      "id": "write/no-notes-no-title",
+      "kind": "write",
+      "input": "write/no-notes-no-title.input.json",
+      "expected": "write/no-notes-no-title.draft",
+      "requirements": [
+        "DET-1",
+        "DET-2",
+        "DET-4",
+        "ENT-1",
+        "JSON-3",
+        "MAN-2",
+        "MAN-5",
+        "MIME-1",
+        "ZIP-4",
+        "FP-1"
+      ],
+      "profile": "canonical"
+    },
+    {
+      "id": "write/everything",
+      "kind": "write",
+      "input": "write/everything.input.json",
+      "expected": "write/everything.draft",
+      "requirements": [
+        "DET-1",
+        "DET-2",
+        "DET-4",
+        "ENT-1",
+        "JSON-3",
+        "MAN-2",
+        "MAN-5",
+        "MIME-1",
+        "ZIP-4",
+        "RUN-3",
+        "NOTE-1",
+        "ANC-2"
+      ],
+      "profile": "canonical"
+    },
+    {
+      "id": "write/must-preserve",
+      "kind": "write",
+      "input": "write/must-preserve.input.json",
+      "expected": "write/must-preserve.draft",
+      "requirements": [
+        "DET-1",
+        "DET-2",
+        "DET-4",
+        "ENT-1",
+        "JSON-3",
+        "MAN-2",
+        "MAN-5",
+        "MIME-1",
+        "ZIP-4",
+        "PRE-2"
+      ],
+      "profile": "canonical"
+    },
+    {
+      "id": "write/parts",
+      "kind": "write",
+      "input": "write/parts.input.json",
+      "expected": "write/parts.draft",
+      "requirements": [
+        "DET-1",
+        "DET-2",
+        "DET-4",
+        "ENT-1",
+        "JSON-3",
+        "MAN-2",
+        "MAN-5",
+        "MIME-1",
+        "ZIP-4",
+        "ENT-1",
+        "PRE-1"
+      ],
+      "profile": "canonical"
+    },
+    {
+      "id": "write/damaged-carried",
+      "kind": "write",
+      "input": "write/damaged-carried.input.json",
+      "expected": "write/damaged-carried.draft",
+      "requirements": [
+        "DET-1",
+        "DET-2",
+        "DET-4",
+        "ENT-1",
+        "JSON-3",
+        "MAN-2",
+        "MAN-5",
+        "MIME-1",
+        "ZIP-4",
+        "PRE-4"
+      ],
+      "profile": "canonical"
+    },
+    {
+      "id": "write/empty",
+      "kind": "write",
+      "input": "write/empty.input.json",
+      "expected": "write/empty.draft",
+      "requirements": [
+        "DET-1",
+        "DET-2",
+        "DET-4",
+        "ENT-1",
+        "JSON-3",
+        "MAN-2",
+        "MAN-5",
+        "MIME-1",
+        "ZIP-4"
+      ],
+      "profile": "canonical"
+    },
+    {
+      "id": "write/development",
+      "kind": "write",
+      "input": "write/development.input.json",
+      "expected": "write/development.draft",
+      "requirements": [
+        "DET-1",
+        "DET-2",
+        "DET-4",
+        "ENT-1",
+        "JSON-3",
+        "MAN-2",
+        "MAN-5",
+        "MIME-1",
+        "ZIP-4"
+      ],
+      "profile": "canonical"
+    },
+    {
+      "id": "write/prepared",
+      "kind": "write",
+      "input": "write/prepared.input.json",
+      "expected": "write/prepared.draft",
+      "requirements": [
+        "DET-1",
+        "DET-2",
+        "DET-4",
+        "ENT-1",
+        "JSON-3",
+        "MAN-2",
+        "MAN-5",
+        "MIME-1",
+        "ZIP-4"
+      ],
+      "profile": "canonical"
+    },
+    {
+      "id": "write/issued",
+      "kind": "write",
+      "input": "write/issued.input.json",
+      "expected": "write/issued.draft",
+      "requirements": [
+        "DET-1",
+        "DET-2",
+        "DET-4",
+        "ENT-1",
+        "JSON-3",
+        "MAN-2",
+        "MAN-5",
+        "MIME-1",
+        "ZIP-4"
+      ],
+      "profile": "canonical"
+    },
+    {
+      "id": "write/omission",
+      "kind": "write",
+      "input": "write/omission.input.json",
+      "expected": "write/omission.draft",
+      "requirements": [
+        "DET-1",
+        "DET-2",
+        "DET-4",
+        "ENT-1",
+        "JSON-3",
+        "MAN-2",
+        "MAN-5",
+        "MIME-1",
+        "ZIP-4"
+      ],
+      "profile": "canonical"
+    },
+    {
+      "id": "write/production-unknown",
+      "kind": "write",
+      "input": "write/production-unknown.input.json",
+      "expected": "write/production-unknown.draft",
+      "requirements": [
+        "DET-1",
+        "DET-2",
+        "DET-4",
+        "ENT-1",
+        "JSON-3",
+        "MAN-2",
+        "MAN-5",
+        "MIME-1",
+        "ZIP-4",
+        "PRE-2"
+      ],
+      "profile": "canonical"
+    },
+    {
+      "id": "write/page-words-german",
+      "kind": "write",
+      "input": "write/page-words-german.input.json",
+      "expected": "write/page-words-german.draft",
+      "requirements": [
+        "DET-1",
+        "DET-2",
+        "DET-4",
+        "ENT-1",
+        "JSON-3",
+        "MAN-2",
+        "MAN-5",
+        "MIME-1",
+        "ZIP-4",
+        "MAN-2",
+        "PW-1"
+      ],
+      "profile": "canonical"
+    },
+    {
+      "id": "vectors/json",
+      "kind": "json",
+      "input": "vectors/json.json",
+      "requirements": [
+        "JSON-1",
+        "JSON-2",
+        "JSON-3",
+        "JSON-4"
+      ]
+    },
+    {
+      "id": "vectors/anchor-context",
+      "kind": "anchor-context",
+      "input": "vectors/anchor-context.json",
+      "requirements": [
+        "ANC-2"
+      ]
+    },
+    {
+      "id": "vectors/recognise",
+      "kind": "recognise",
+      "input": "vectors/recognise.json",
+      "requirements": [
+        "RCG-1"
+      ]
+    }
+  ]
+}

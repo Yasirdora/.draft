@@ -1,0 +1,40 @@
+{
+  "case": "read/damaged-script",
+  "requirements": [
+    "FTN-3",
+    "ANC-4",
+    "REC-1"
+  ],
+  "outcome": "open",
+  "readOnly": false,
+  "diagnostics": [
+    {
+      "code": "part-damaged",
+      "path": "script.json"
+    },
+    {
+      "code": "script-from-rendition"
+    },
+    {
+      "code": "anchor-detached",
+      "thread": "1"
+    }
+  ],
+  "document": {
+    "parts": [
+      {
+        "path": "script.json",
+        "sha256": "7ccfa1fbf3940e6f0c0375d87c0f9235a50514e14cb427bdfaf5077987b26ccf",
+        "size": 8,
+        "damaged": true
+      }
+    ]
+  },
+  "requires": [
+    "rendition-recovery"
+  ],
+  "otherwise": {
+    "outcome": "refuse",
+    "refusal": "no-script"
+  }
+}

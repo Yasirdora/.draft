@@ -1,0 +1,8 @@
+{
+  "case": "read/no-script",
+  "requirements": [
+    "REC-1"
+  ],
+  "outcome": "refuse",
+  "refusal": "no-script"
+}

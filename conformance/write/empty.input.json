@@ -1,0 +1,27 @@
+{
+  "case": "write/empty",
+  "requirements": [
+    "DET-1",
+    "DET-2",
+    "DET-4",
+    "ENT-1",
+    "JSON-3",
+    "MAN-2",
+    "MAN-5",
+    "MIME-1",
+    "ZIP-4"
+  ],
+  "writer": {
+    "name": "eDraft",
+    "version": "1.0 (conformance)"
+  },
+  "rendition": "",
+  "document": {
+    "script": {
+      "titlePage": [],
+      "elements": [],
+      "nextId": "1"
+    },
+    "parts": []
+  }
+}

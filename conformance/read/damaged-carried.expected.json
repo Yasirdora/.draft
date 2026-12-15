@@ -1,0 +1,53 @@
+{
+  "case": "read/damaged-carried",
+  "requirements": [
+    "PRE-4",
+    "REC-2"
+  ],
+  "outcome": "open",
+  "readOnly": false,
+  "diagnostics": [
+    {
+      "code": "part-damaged",
+      "path": "notes.json"
+    }
+  ],
+  "document": {
+    "script": {
+      "titlePage": [],
+      "elements": [
+        {
+          "id": "1",
+          "type": "scene",
+          "text": "INT. HALL - DAY"
+        },
+        {
+          "id": "2",
+          "type": "action",
+          "text": "Quiet."
+        }
+      ],
+      "nextId": "3"
+    },
+    "parts": [
+      {
+        "path": "damaged/mimetype",
+        "sha256": "960e083130c46d6b22591076b0f37f292734f01f4e1e69637466ddf2f7c82ce1",
+        "size": 15,
+        "damaged": false
+      },
+      {
+        "path": "damaged/script.json",
+        "sha256": "7ccfa1fbf3940e6f0c0375d87c0f9235a50514e14cb427bdfaf5077987b26ccf",
+        "size": 8,
+        "damaged": false
+      },
+      {
+        "path": "notes.json",
+        "sha256": "558cfabc948b23f8b2a7543251d999467ade695232c339e5f67d358728fa450b",
+        "size": 18,
+        "damaged": true
+      }
+    ]
+  }
+}

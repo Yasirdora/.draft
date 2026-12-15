@@ -1,0 +1,231 @@
+{
+  "case": "write/production-unknown",
+  "requirements": [
+    "DET-1",
+    "DET-2",
+    "DET-4",
+    "ENT-1",
+    "JSON-3",
+    "MAN-2",
+    "MAN-5",
+    "MIME-1",
+    "ZIP-4",
+    "PRE-2"
+  ],
+  "writer": {
+    "name": "eDraft",
+    "version": "1.0 (conformance)"
+  },
+  "rendition": "Title: The Kettle\nAuthor: Sam Okafor\n\nINT. KITCHEN - NIGHT\n\n[[Too still? She should flinch.]]\n\nThe kettle **screams**. Mara doesn’t move.\n\nMARA ^\n(quietly)\nNot yet.\n\n# ACT ONE\n\n= The kettle, again.\n\nCUT TO:\n\n[[A last thought.]]",
+  "document": {
+    "title": "The Kettle",
+    "script": {
+      "titlePage": [
+        {
+          "text": ""
+        },
+        {
+          "text": ""
+        },
+        {
+          "text": ""
+        },
+        {
+          "text": ""
+        },
+        {
+          "text": ""
+        },
+        {
+          "text": ""
+        },
+        {
+          "text": ""
+        },
+        {
+          "text": ""
+        },
+        {
+          "text": ""
+        },
+        {
+          "text": ""
+        },
+        {
+          "text": ""
+        },
+        {
+          "text": ""
+        },
+        {
+          "text": ""
+        },
+        {
+          "text": ""
+        },
+        {
+          "text": ""
+        },
+        {
+          "key": "Title",
+          "text": "The Kettle",
+          "runs": [
+            {
+              "start": 0,
+              "end": 10,
+              "styles": [
+                "AllCaps"
+              ]
+            }
+          ]
+        },
+        {
+          "text": ""
+        },
+        {
+          "text": ""
+        },
+        {
+          "key": "Author",
+          "text": "Sam Okafor"
+        }
+      ],
+      "elements": [
+        {
+          "id": "1",
+          "type": "scene",
+          "text": "INT. KITCHEN - NIGHT"
+        },
+        {
+          "id": "2",
+          "type": "action",
+          "text": "The kettle screams. Mara doesn’t move.",
+          "runs": [
+            {
+              "start": 11,
+              "end": 18,
+              "styles": [
+                "Bold"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3",
+          "type": "character",
+          "text": "MARA",
+          "dual": true
+        },
+        {
+          "id": "4",
+          "type": "parenthetical",
+          "text": "(quietly)"
+        },
+        {
+          "id": "5",
+          "type": "dialogue",
+          "text": "Not yet."
+        },
+        {
+          "id": "6",
+          "type": "section",
+          "text": "ACT ONE",
+          "depth": 1
+        },
+        {
+          "id": "7",
+          "type": "synopsis",
+          "text": "The kettle, again."
+        },
+        {
+          "id": "8",
+          "type": "transition",
+          "text": "CUT TO:"
+        }
+      ],
+      "nextId": "9"
+    },
+    "notes": {
+      "threads": [
+        {
+          "id": "1",
+          "anchor": {
+            "element": "2"
+          },
+          "messages": [
+            {
+              "id": "2",
+              "text": "Too still? She should flinch."
+            }
+          ]
+        },
+        {
+          "id": "3",
+          "messages": [
+            {
+              "id": "4",
+              "text": "A last thought."
+            }
+          ]
+        }
+      ],
+      "nextId": "5"
+    },
+    "revisions": {
+      "sets": [
+        {
+          "id": "1",
+          "colour": "White",
+          "snapshot": "history/prepared.json",
+          "com.example.note": "kept"
+        }
+      ],
+      "nextId": "2"
+    },
+    "production": {
+      "state": "prepared",
+      "sceneNumbers": {
+        "locked": true
+      },
+      "pages": {
+        "fingerprint": {
+          "paginator": "1.0",
+          "paper": "us-letter",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "locks": [
+          {
+            "label": "1",
+            "start": {
+              "element": "1",
+              "offset": 0
+            },
+            "end": {
+              "element": "8",
+              "offset": 0
+            },
+            "com.example.gap": true
+          }
+        ]
+      },
+      "omissions": [
+        {
+          "id": "1",
+          "number": "1",
+          "elements": [
+            "1"
+          ],
+          "mood": "wry"
+        }
+      ],
+      "tags": [
+        {
+          "id": "t1",
+          "label": "kettle",
+          "color": "teal"
+        }
+      ]
+    },
+    "parts": []
+  }
+}

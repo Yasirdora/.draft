@@ -1,0 +1,61 @@
+{
+  "case": "write/parts",
+  "requirements": [
+    "DET-1",
+    "DET-2",
+    "DET-4",
+    "ENT-1",
+    "JSON-3",
+    "MAN-2",
+    "MAN-5",
+    "MIME-1",
+    "ZIP-4",
+    "ENT-1",
+    "PRE-1"
+  ],
+  "writer": {
+    "name": "eDraft",
+    "version": "1.0 (conformance)"
+  },
+  "rendition": "INT. HALL - DAY\n\nQuiet.",
+  "document": {
+    "script": {
+      "titlePage": [],
+      "elements": [
+        {
+          "id": "1",
+          "type": "scene",
+          "text": "INT. HALL - DAY"
+        },
+        {
+          "id": "2",
+          "type": "action",
+          "text": "Quiet."
+        }
+      ],
+      "nextId": "3"
+    },
+    "parts": [
+      {
+        "path": "ext/com.example/b.json",
+        "base64": "e30="
+      },
+      {
+        "path": "revisions.json",
+        "base64": "eyJzZXRzIjogW119"
+      },
+      {
+        "path": "origin/source.fountain",
+        "base64": "SU5ULiBIQUxMIC0gREFZCgpRdWlldC4K"
+      },
+      {
+        "path": "ext/com.example/été.txt",
+        "base64": "eA=="
+      },
+      {
+        "path": "origin/source.fdx",
+        "base64": "PD94bWwgdmVyc2lvbj0iMS4wIj8+PEZpbmFsRHJhZnQvPg=="
+      }
+    ]
+  }
+}

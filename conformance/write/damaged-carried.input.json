@@ -1,0 +1,55 @@
+{
+  "case": "write/damaged-carried",
+  "requirements": [
+    "DET-1",
+    "DET-2",
+    "DET-4",
+    "ENT-1",
+    "JSON-3",
+    "MAN-2",
+    "MAN-5",
+    "MIME-1",
+    "ZIP-4",
+    "PRE-4"
+  ],
+  "writer": {
+    "name": "eDraft",
+    "version": "1.0 (conformance)"
+  },
+  "rendition": "INT. HALL - DAY\n\nQuiet.",
+  "document": {
+    "script": {
+      "titlePage": [],
+      "elements": [
+        {
+          "id": "1",
+          "type": "scene",
+          "text": "INT. HALL - DAY"
+        },
+        {
+          "id": "2",
+          "type": "action",
+          "text": "Quiet."
+        }
+      ],
+      "nextId": "3"
+    },
+    "parts": [
+      {
+        "path": "notes.json",
+        "base64": "eyJ0aHJlYWRzIjogWyBvb3Bz",
+        "damaged": true
+      },
+      {
+        "path": "mimetype",
+        "base64": "YXBwbGljYXRpb24vemlw",
+        "damaged": true
+      },
+      {
+        "path": "script.json",
+        "base64": "bm90IGpzb24=",
+        "damaged": true
+      }
+    ]
+  }
+}

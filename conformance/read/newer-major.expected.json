@@ -1,0 +1,8 @@
+{
+  "case": "read/newer-major",
+  "requirements": [
+    "VER-1"
+  ],
+  "outcome": "refuse",
+  "refusal": "newer-major"
+}

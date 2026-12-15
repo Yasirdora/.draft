@@ -1,0 +1,192 @@
+{
+  "case": "read/everything",
+  "requirements": [
+    "SCR-1",
+    "RUN-1",
+    "NOTE-1",
+    "ANC-4"
+  ],
+  "outcome": "open",
+  "readOnly": false,
+  "diagnostics": [],
+  "document": {
+    "title": "The Kettle",
+    "script": {
+      "titlePage": [
+        {
+          "text": ""
+        },
+        {
+          "text": ""
+        },
+        {
+          "text": ""
+        },
+        {
+          "text": ""
+        },
+        {
+          "text": ""
+        },
+        {
+          "text": ""
+        },
+        {
+          "text": ""
+        },
+        {
+          "text": ""
+        },
+        {
+          "text": ""
+        },
+        {
+          "text": ""
+        },
+        {
+          "text": ""
+        },
+        {
+          "text": ""
+        },
+        {
+          "text": ""
+        },
+        {
+          "text": ""
+        },
+        {
+          "text": ""
+        },
+        {
+          "key": "Title",
+          "text": "The Kettle",
+          "runs": [
+            {
+              "start": 0,
+              "end": 10,
+              "styles": [
+                "AllCaps"
+              ]
+            }
+          ]
+        },
+        {
+          "text": ""
+        },
+        {
+          "text": ""
+        },
+        {
+          "key": "Author",
+          "text": "Sam Okafor"
+        }
+      ],
+      "elements": [
+        {
+          "id": "1",
+          "type": "scene",
+          "text": "INT. KITCHEN - NIGHT"
+        },
+        {
+          "id": "2",
+          "type": "action",
+          "text": "The kettle screams. Mara doesn’t move.",
+          "runs": [
+            {
+              "start": 11,
+              "end": 18,
+              "styles": [
+                "Bold"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3",
+          "type": "character",
+          "text": "MARA",
+          "dual": true
+        },
+        {
+          "id": "4",
+          "type": "parenthetical",
+          "text": "(quietly)"
+        },
+        {
+          "id": "5",
+          "type": "dialogue",
+          "text": "Not yet."
+        },
+        {
+          "id": "6",
+          "type": "section",
+          "text": "ACT ONE",
+          "depth": 1
+        },
+        {
+          "id": "7",
+          "type": "synopsis",
+          "text": "The kettle, again."
+        },
+        {
+          "id": "8",
+          "type": "transition",
+          "text": "CUT TO:"
+        }
+      ],
+      "nextId": "9"
+    },
+    "notes": {
+      "threads": [
+        {
+          "id": "1",
+          "anchor": {
+            "element": "2",
+            "start": 20,
+            "end": 37,
+            "quote": "Mara doesn’t move",
+            "prefix": "kettle screams. ",
+            "suffix": "."
+          },
+          "messages": [
+            {
+              "id": "2",
+              "by": "Dana Reyes",
+              "role": "Director",
+              "at": "2026-09-18T10:02:00Z",
+              "text": "Too still? She should flinch.",
+              "source": {
+                "fdx": "12"
+              }
+            },
+            {
+              "id": "5",
+              "by": "Sam Okafor",
+              "at": "2026-09-18T10:05:00Z",
+              "text": "She’s frozen — that’s the beat.\nOn purpose."
+            }
+          ],
+          "status": [
+            {
+              "state": "resolved",
+              "by": "Dana Reyes",
+              "at": "2026-09-18T11:00:00Z"
+            }
+          ]
+        },
+        {
+          "id": "3",
+          "messages": [
+            {
+              "id": "4",
+              "text": "A last thought."
+            }
+          ]
+        }
+      ],
+      "nextId": "6"
+    },
+    "parts": []
+  }
+}

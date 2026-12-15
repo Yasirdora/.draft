@@ -1,0 +1,29 @@
+{
+  "case": "read/no-notes-no-title",
+  "requirements": [
+    "MAN-1",
+    "SCR-1"
+  ],
+  "outcome": "open",
+  "readOnly": false,
+  "diagnostics": [],
+  "document": {
+    "script": {
+      "titlePage": [],
+      "elements": [
+        {
+          "id": "1",
+          "type": "scene",
+          "text": "INT. HALL - DAY"
+        },
+        {
+          "id": "2",
+          "type": "action",
+          "text": "Quiet."
+        }
+      ],
+      "nextId": "3"
+    },
+    "parts": []
+  }
+}

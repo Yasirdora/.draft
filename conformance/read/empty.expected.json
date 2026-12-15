@@ -1,0 +1,17 @@
+{
+  "case": "read/empty",
+  "requirements": [
+    "SCR-1"
+  ],
+  "outcome": "open",
+  "readOnly": false,
+  "diagnostics": [],
+  "document": {
+    "script": {
+      "titlePage": [],
+      "elements": [],
+      "nextId": "1"
+    },
+    "parts": []
+  }
+}
