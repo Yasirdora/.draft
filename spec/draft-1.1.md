@@ -317,7 +317,12 @@ A `.draft` file is a ZIP archive [APPNOTE] within the profile of ISO/IEC
 then under `origin/`, then every other entry that is not under `ext/`,
 then every entry under `ext/`. Within each of these four groups, entries
 are sorted by the UTF-16 units of their names, compared unit by unit.
-Every other writer SHOULD write the same order, and MUST write `mimetype`
+`revisions.json` and `production.json` take their places in the first list
+only when the writer writes them from production data it uses. A production
+part that it carries without using — one it does not understand ([PRD-6])
+or a damaged one ([§16.3](#163-damaged-entries)) — is one of the other
+entries. `notes.json` takes its place whether the writer writes it or
+carries it damaged. Every other writer SHOULD write the same order, and MUST write `mimetype`
 first ([MIME-1]) and `script.json` before any part other than
 `manifest.json`.
 
@@ -1698,6 +1703,8 @@ written by eDraft relies on. It does:
   before this edition, so no file is affected;
 - make recovery from local headers optional for Readers
   ([§14.2](#142-the-recovery-ladder));
+- say where a canonical writer puts a production part it carries without
+  using it ([ENT-1]), as eDraft and the conformance suite already do;
 - add the privacy considerations of [§20](#20-privacy-considerations).
 
 ## Appendix E. Requirement index
