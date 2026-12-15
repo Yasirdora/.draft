@@ -174,7 +174,11 @@ and the first `Title` line becomes the manifest's `title`.
 ## Notes
 
 A `.draft` note is a thread of messages anchored on an element, or on words in it ([§8], [§13]).
-Neither other format has threads, replies, status or anchors on words that survive an edit.
+A Fountain note is text in the script, `[[…]]` at one place: it has no thread, replies or status,
+and is not on particular words. Final Draft's notes carry an author, a time and a colour, and
+Final Draft's help describes threaded replies for notes in Final Draft Cloud ([Using
+ScriptNotes](https://www.finaldraft.com/learn/final-draft-quick-start/cloud/using-scriptnotes));
+how an `.fdx` file keeps a reply is not published.
 
 **Where an FDX note is.** Final Draft keeps notes in a `ScriptNotes` element after the script,
 one `ScriptNote` each. Its `Range="start,end"` places it in the text of the whole script: UTF-16
@@ -190,7 +194,8 @@ attributes — a colour, times, identifiers — whose meaning is not published; 
 invent values for them. The messages' text becomes the note's paragraphs, one per line; a reply is written
 `by: text`. Lost (code `note`): status, colour, role, times, and replies as separate messages.
 
-**Imported from FDX.** Each `ScriptNote` in `ScriptNotes` becomes a thread. Its `Range` puts it on
+**Imported from FDX.** Each `ScriptNote` in `ScriptNotes` becomes a thread; a file that keeps a
+reply as a `ScriptNote` of its own therefore gives that reply a separate thread. A note's `Range` puts it on
 words of the paragraph where it begins, or on the whole paragraph when it covers exactly that
 paragraph or is empty. A `Range` that runs on into later paragraphs keeps only the first of them,
 and is reported; one that is missing, backwards or beyond the script leaves the thread detached:
