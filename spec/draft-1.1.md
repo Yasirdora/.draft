@@ -9,7 +9,7 @@
 | Editor | Yasir Dora |
 | Review period | 15 December 2026 to 13 February 2027 |
 | Comments | [Issues](https://github.com/Yasirdora/.draft/issues) in this repository |
-| Licence | Apache License 2.0 ([LICENSE](../LICENSE)) |
+| Licence | [Community Specification License 1.0](../LICENSES/Community-Specification-License-1.0.md) ([LICENSE.md](../LICENSE.md)) |
 
 ## Abstract
 
