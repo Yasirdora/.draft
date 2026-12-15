@@ -121,9 +121,11 @@ class ReadArchiveTests(unittest.TestCase):
 
 class ReaderTests(unittest.TestCase):
     def test_invalid_names_are_carried_under_damaged(self):
-        script = ijson.canonical_bytes(SCRIPT)
-        data = archive([("script.json", script), ("a\\b", b"1"), ("C:x", b"2"), ("ext/./x", b"3"),
-                        ("ext/x\x01", b"4"), ("damaged/entry-6", b"5")])
+        # Built with this package's writer: zipfile on Windows would turn the backslash into a slash.
+        parts = [("script.json", ijson.canonical_bytes(SCRIPT)), ("a\\b", b"1"), ("C:x", b"2"),
+                 ("ext/./x", b"3"), ("ext/x\x01", b"4"), ("damaged/entry-6", b"5")]
+        data = zipfmt.write_archive([("mimetype", MEDIA_TYPE),
+                                     ("manifest.json", ijson.canonical_bytes(manifest_for(parts)))] + parts)
         result = draftformat.read_draft(data)
         self.assertTrue(result.opened)
         self.assertEqual(codes(result), [
