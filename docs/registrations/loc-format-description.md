@@ -96,7 +96,7 @@ English or German.
 | Tag | Value | Note |
 |---|---|---|
 | Filename extension | `draft` | Also used by unrelated software; programs recognise the format by its bytes. |
-| Internet Media Type | `application/vnd.edraft.draft+zip` | In the IANA vendor tree. Registration prepared alongside this description. |
+| Internet Media Type | `application/vnd.edraft.draft+zip` | In the IANA vendor tree. Not yet registered: registration is planned when the final 1.1 edition is published, after the review closes on 13 February 2027. |
 | Magic numbers | Hex: `50 4B 03 04` at byte 0; ASCII: `mimetype` at byte 30; ASCII: `application/vnd.edraft.draft+zip` at byte 38 | As written by a conforming writer. |
 | Apple uniform type identifier | `xyz.edraft.screenplay` | |
 | Pronom PUID | None. | |
