@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<!-- An invented script, written by hand for the tests of draftformat's FDX import. -->
+<FinalDraft DocumentType="Script" Template="No" Version="6">
+  <Content>
+    <Paragraph Type="Outline 1 (Acts)" id="p1">
+      <Text>Act one</Text>
+    </Paragraph>
+    <Paragraph Type="Summary">
+      <Text>Two sisters wait out a storm.</Text>
+    </Paragraph>
+    <Paragraph Number="1" Type="Scene Heading">
+      <SceneProperties Length="1/8" Page="1" Title=""/>
+      <Text>INT. STORM CELLAR - NIGHT</Text>
+    </Paragraph>
+    <Paragraph FirstIndent="0.00" Leading="Regular" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="12" Spacing="1" Type="Action">
+      <Text AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" Font="Courier Final Draft" RevisionID="0" Size="12" Style="">A lantern swings. </Text>
+      <Text Style="Bold+Underline">Wind</Text>
+      <Text> rattles the hatch.</Text>
+    </Paragraph>
+    <Paragraph>
+      <DualDialogue>
+        <Paragraph Type="Character">
+          <Text>IRIS</Text>
+        </Paragraph>
+        <Paragraph Type="Dialogue">
+          <Text>It's only wind.</Text>
+        </Paragraph>
+        <Paragraph Type="Character">
+          <Text>JUNE</Text>
+        </Paragraph>
+        <Paragraph Type="Dialogue">
+          <Text>It's never only wind.</Text>
+        </Paragraph>
+      </DualDialogue>
+    </Paragraph>
+    <Paragraph Type="Character">
+      <Text>IRIS</Text>
+    </Paragraph>
+    <Paragraph Type="Parenthetical">
+      <Text>(counting)</Text>
+    </Paragraph>
+    <Paragraph Type="Dialogue">
+      <Text>One. Two.&#10;Three.</Text>
+    </Paragraph>
+    <Paragraph Alignment="Center" Type="General">
+      <Text>THE HATCH HOLDS</Text>
+    </Paragraph>
+    <Paragraph Type="Shot">
+      <Text Style="AllCaps+Strikethrough">close on the lantern</Text>
+    </Paragraph>
+    <Paragraph Type="Transition">
+      <Text>CUT TO:</Text>
+    </Paragraph>
+    <Paragraph StartsNewPage="Yes" Type="New Act">
+      <Text>ACT TWO</Text>
+    </Paragraph>
+    <Paragraph Number="2A" StartsNewPage="Yes" Type="Scene Heading">
+      <Text>EXT. FARMHOUSE - DAWN</Text>
+    </Paragraph>
+    <Paragraph Type="Action">
+      <Text Background="#FFFFFFFF0000">The barn is gone. </Text>
+      <Text RevisionID="1" Style="Italic+Shadow" TagNumber="3">Only the weathervane remains.</Text>
+    </Paragraph>
+    <Paragraph Type="End of Act">
+      <Text>END OF ACT TWO</Text>
+    </Paragraph>
+  </Content>
+  <TitlePage>
+    <HeaderAndFooter FooterFirstPage="Yes" HeaderFirstPage="No"/>
+    <Content>
+      <Paragraph Alignment="Center">
+        <Text Style="Underline">STORM CELLAR</Text>
+      </Paragraph>
+      <Paragraph Alignment="Center">
+        <Text></Text>
+      </Paragraph>
+      <Paragraph Alignment="Center">
+        <Text>by A. N. Example</Text>
+      </Paragraph>
+      <Paragraph Alignment="Right">
+        <Text>Draft 3</Text>
+      </Paragraph>
+      <Paragraph Alignment="Full">
+        <Text>writer@example.com</Text>
+      </Paragraph>
+    </Content>
+  </TitlePage>
+  <ElementSettings Type="Action"/>
+  <Revisions ActiveSet="1">
+    <Revision Color="#0000000000000" ID="1" Mark="*" Name="Blue Revisions"/>
+  </Revisions>
+  <ScriptNotes>
+    <ScriptNote Color="#FFFF00000000" DateTime="20261201T090000" Id="1" Name="" Range="82,86" RefId="00000000-0000-4000-8000-000000000001" Type="Producer" WriterName="Pat Example">
+      <Paragraph>
+        <Text>Can the wind be louder?</Text>
+      </Paragraph>
+      <Paragraph>
+        <Text>Or closer?</Text>
+      </Paragraph>
+    </ScriptNote>
+    <ScriptNote Id="2" Range="38,63" Type="" WriterName="">
+      <Paragraph>
+        <Text>Whole heading.</Text>
+      </Paragraph>
+    </ScriptNote>
+    <ScriptNote Id="3" Range="106,120">
+      <Paragraph>
+        <Text>Runs on into the next line.</Text>
+      </Paragraph>
+    </ScriptNote>
+    <ScriptNote Id="4" Range="9000,9001">
+      <Paragraph>
+        <Text>Nowhere.</Text>
+      </Paragraph>
+    </ScriptNote>
+    <TableColumnSettings/>
+  </ScriptNotes>
+</FinalDraft>

@@ -84,9 +84,10 @@ development, the same script in production after its Blue revisions.
 | [spec/draft-1.1.md](spec/draft-1.1.md) | **The specification**, version 1.1. Every requirement is numbered (`[ANC-4]`, `[ENT-1]`, …). |
 | [docs/primer.md](docs/primer.md) | What the format is and why it is built this way. |
 | [docs/implementers-guide.md](docs/implementers-guide.md) | How to build a reader or a writer, and what is easy to get wrong. |
+| [docs/conversions.md](docs/conversions.md) | How the reference implementation converts to and from Final Draft and Fountain, and what each direction loses. |
 | [schemas/1.1/](schemas/1.1/) | JSON Schemas (draft 2020-12) for every JSON part. |
 | [conformance/](conformance/) | The conformance suite: 58 cases and vectors, as plain data. |
-| [python/](python/) | A reference reader and canonical writer in standard-library Python, written from the specification alone. It passes the whole suite. |
+| [python/](python/) | A reference reader and canonical writer in standard-library Python, written from the specification alone, with converters to and from FDX and Fountain. It passes the whole suite. |
 | [examples/](examples/) | *The Kettle*, an invented script, in development and in production, and a complete Writer in about 70 lines. |
 
 ## Implementing it

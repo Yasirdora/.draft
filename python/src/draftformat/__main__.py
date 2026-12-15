@@ -6,18 +6,23 @@
     draftformat fountain FILE         print the script as Fountain
     draftformat write INPUT OUTPUT    write a .draft file from a JSON document
     draftformat recognise FILE ...    tell .draft files from other files by their bytes
+    draftformat import FILE OUTPUT    convert an .fdx or .fountain file to a .draft file
+    draftformat export FILE OUTPUT    convert a .draft file to an .fdx or .fountain file
 
 ``check`` exits with 0 when every file opens with nothing to report, 1 when a file opens with
-diagnostics, and 2 when a file is refused.
+diagnostics, and 2 when a file is refused. ``import`` and ``export`` print what the conversion
+left out (docs/conversions.md), and exit with 0 when it left nothing out, 1 when it did, and 2
+when the file cannot be converted.
 """
 
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from typing import Any
 
-from . import __version__, fountain, ijson
+from . import __version__, convert, fountain, ijson
 from .conformance import document_from_input, document_view
 from .reader import read_file
 from .recognise import is_draft
@@ -80,6 +85,57 @@ def _write(source: str, target: str) -> int:
     return 0
 
 
+def _same_file(a: str, b: str) -> bool:
+    return os.path.exists(b) and os.path.samefile(a, b)
+
+
+def _losses(source: str, target: str, losses: list[convert.Loss]) -> int:
+    if not losses:
+        print(f"{source}: converted to {target}, nothing left out")
+        return 0
+    print(f"{source}: converted to {target}, leaving out:")
+    for loss in losses:
+        print(f"  {loss.code}: {loss}")
+    return 1
+
+
+def _import(source: str, target: str, origin: bool) -> int:
+    if not target.lower().endswith(".draft"):
+        print(f"{target}: the output of import must be a .draft file", file=sys.stderr)
+        return 2
+    try:
+        if _same_file(source, target):
+            raise convert.ConversionError("the output is the input")
+        imported = convert.import_file(source, origin=origin)
+        write_file(target, imported.document)
+    except (OSError, convert.ConversionError, WriteError) as error:
+        print(f"{source}: cannot import: {error}", file=sys.stderr)
+        return 2
+    return _losses(source, target, imported.losses)
+
+
+def _export(source: str, target: str) -> int:
+    try:
+        convert.format_of(target)
+        if _same_file(source, target):
+            raise convert.ConversionError("the output is the input")
+    except convert.ConversionError as error:
+        print(f"{source}: cannot export: {error}", file=sys.stderr)
+        return 2
+    result = read_file(source)
+    if result.document is None:
+        print(f"{source}: refused: {result.refusal}", file=sys.stderr)
+        return 2
+    for diagnostic in result.diagnostics:
+        print(f"{source}: {diagnostic.kind}: {diagnostic}", file=sys.stderr)
+    try:
+        losses = convert.export_file(result.document, target)
+    except OSError as error:
+        print(f"{source}: cannot export: {error}", file=sys.stderr)
+        return 2
+    return _losses(source, target, losses)
+
+
 def _recognise(paths: list[str]) -> int:
     for path in paths:
         with open(path, "rb") as file:
@@ -98,6 +154,14 @@ def main(argv: list[str] | None = None) -> int:
     write.add_argument("input", help='JSON: {"document": ..., "writer": ..., "rendition": ...} or a document')
     write.add_argument("output")
     commands.add_parser("recognise", help="tell .draft files by their bytes").add_argument("files", nargs="+")
+    to_draft = commands.add_parser("import", help="convert an .fdx or .fountain file to a .draft file")
+    to_draft.add_argument("input", help="an .fdx or .fountain file")
+    to_draft.add_argument("output", help="the .draft file to write")
+    to_draft.add_argument("--no-origin", action="store_true",
+                          help="do not keep the original file in origin/ (it can hold text you delete later)")
+    from_draft = commands.add_parser("export", help="convert a .draft file to an .fdx or .fountain file")
+    from_draft.add_argument("input", help="a .draft file")
+    from_draft.add_argument("output", help="the .fdx or .fountain file to write")
     args = parser.parse_args(argv)
     if args.command == "check":
         return _check(args.files)
@@ -107,6 +171,10 @@ def main(argv: list[str] | None = None) -> int:
         return _fountain(args.file)
     if args.command == "write":
         return _write(args.input, args.output)
+    if args.command == "import":
+        return _import(args.input, args.output, not args.no_origin)
+    if args.command == "export":
+        return _export(args.input, args.output)
     return _recognise(args.files)
 
 

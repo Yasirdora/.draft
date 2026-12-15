@@ -1,8 +1,9 @@
 # draftformat — Python reference implementation
 
-A reader and a canonical writer of Draft Screenplay Format (`.draft`) files, version 1.1. It was
-written from the [specification](../spec/draft-1.1.md) alone, with no code from eDraft, and uses
-only the Python standard library. Python 3.10 or later.
+A reader and a canonical writer of Draft Screenplay Format (`.draft`) files, version 1.1, with
+converters to and from Final Draft (`.fdx`) and Fountain. It was written from the
+[specification](../spec/draft-1.1.md) alone, with no code from eDraft, and uses only the Python
+standard library. Python 3.10 or later.
 
 It is here to show that the specification is enough to build a conforming implementation, and to
 give other implementers working code to compare with. It is small and plain on purpose: each
@@ -56,6 +57,21 @@ holds, so nothing this version does not define is lost between reading and writi
 `draftformat.fountain.render` writes the script as Fountain; `draftformat.is_draft` recognises a
 file by its bytes (§18).
 
+`draftformat.convert` converts to and from FDX and Fountain. Every conversion returns what it left
+out, as a list of losses with a code, a count and words for the person ([CONF-1], [REC-5]);
+[docs/conversions.md](../docs/conversions.md) describes each direction.
+
+```python
+from draftformat import convert
+
+imported = convert.import_file("The Kettle.fdx")           # or .fountain
+draftformat.write_file("The Kettle.draft", imported.document)
+for loss in imported.losses:
+    print(loss.code, loss)                                 # e.g. layout: paragraph layout … (×12)
+
+losses = convert.export_file(document, "The Kettle.fountain")
+```
+
 From the command line:
 
 ```sh
@@ -63,6 +79,8 @@ draftformat check "The Kettle.draft"      # what a reader finds; exit 0 clean, 1
 draftformat show "The Kettle.draft"       # the document as JSON
 draftformat fountain "The Kettle.draft"   # the script as Fountain
 draftformat write kettle.json "The Kettle.draft"
+draftformat import "The Kettle.fdx" "The Kettle.draft"      # prints what the conversion left out
+draftformat export "The Kettle.draft" "The Kettle.fountain" # exit 0 nothing left out, 1 some, 2 failed
 ```
 
 ## Run the conformance suite and the tests
@@ -87,6 +105,7 @@ python -m unittest discover -s python/tests
 | `writer` | Deterministic, canonical writing (§4.6, §5.2, §16) |
 | `fountain` | The `script.fountain` rendition, and reading it back for recovery (§9) |
 | `recognise` | Recognising a `.draft` file (§18) |
+| `convert` | Converting to and from FDX and Fountain, with what each conversion leaves out (§2.3, §14.5, Appendix C) |
 | `conformance` | The suite runner |
 
 ## Licence
