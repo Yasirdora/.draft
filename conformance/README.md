@@ -8,7 +8,7 @@ tests (such as `ANC-4`); [cases.json](cases.json) is the index.
 |---|---|---|
 | `read` | 42 | Reads a `.draft` file and reports what it found. |
 | `write` | 13 | Writes a document as a canonical writer, byte for byte. |
-| `json` | 23 vectors | Parses JSON strictly, and writes the canonical and fingerprint forms. |
+| `json` | 25 vectors | Parses JSON strictly, and writes the canonical and fingerprint forms. |
 | `anchor-context` | 5 vectors | Computes the words around a note's anchor. |
 | `recognise` | 12 vectors | Tells a `.draft` file from other files by its bytes. |
 
@@ -78,7 +78,9 @@ case when a reader opens its output with no diagnostics and reads back the same 
 The cases were first written for eDraft's two engines, one in TypeScript and one in Swift, which
 both pass them, and are published here as plain data. The [Python implementation](../python/) was
 written from the specification alone, and passes all of them: that is the evidence that the
-specification, not eDraft's code, defines the behaviour. Cases for behaviour the suite does not test
+specification, not eDraft's code, defines the behaviour. Two JSON vectors were added for the public
+edition — a value at the nesting limit, and one past it — and are checked against eDraft's
+TypeScript engine and the Python implementation. Cases for behaviour the suite does not test
 yet are welcome ([CONTRIBUTING.md](../CONTRIBUTING.md)); every change to a rule comes with one.
 
 All script text and names in these files are invented. The files are dedicated to the public domain

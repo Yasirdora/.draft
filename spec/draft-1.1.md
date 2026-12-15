@@ -448,7 +448,9 @@ in this profile:
 - every string well-formed: no unpaired surrogate, before or after
   escapes are decoded; no unescaped character below U+0020;
 - whitespace only from space, tab, line feed and carriage return;
-- nested at most 64 levels deep, the outermost value being level 1.
+- nested at most 64 levels deep. The outermost value is at level 1, and
+  every value in an array or object, scalars included, is one level deeper
+  than the array or object: in `[[1]]` the `1` is at level 3.
 
 **[JSON-2]** A reader MUST treat a part that breaks [JSON-1] as invalid. A
 reader MUST accept any I-JSON that meets [JSON-1], whatever its whitespace,
@@ -1705,6 +1707,8 @@ written by eDraft relies on. It does:
   ([§14.2](#142-the-recovery-ladder));
 - say where a canonical writer puts a production part it carries without
   using it ([ENT-1]), as eDraft and the conformance suite already do;
+- say that every value, scalars included, counts toward the nesting limit
+  of [JSON-1], as eDraft already does;
 - add the privacy considerations of [§20](#20-privacy-considerations).
 
 ## Appendix E. Requirement index

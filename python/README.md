@@ -24,8 +24,6 @@ and an application can build an Editor on it.
 
 Choices where the specification leaves room:
 
-- Every JSON value counts as a level of nesting, scalars included: `[1]` nested in 63 arrays is at
-  level 65 and is refused ([JSON-1]).
 - A run that starts or ends inside a surrogate pair is kept as it is, not widened ([RUN-2] is a
   SHOULD).
 - A damaged entry is carried as its bytes as they are stored in the archive, compressed or not, so
