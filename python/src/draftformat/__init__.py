@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
 """Reference implementation of the Draft Screenplay Format, version 1.1.
 
-A Reader and a canonical Writer of ``.draft`` files, written from the specification
+A Reader and a canonical Writer of ``.draft`` files, with converters to and from Final Draft and
+Fountain (:mod:`draftformat.convert`), written from the specification
 (https://github.com/Yasirdora/.draft/blob/main/spec/draft-1.1.md) with the Python standard
 library only.
 
@@ -12,7 +13,7 @@ library only.
     >>> data = draftformat.write_draft(result.document)
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 from .model import MEDIA_TYPE, SPEC_VERSION, Diagnostic, Document, Part, ReadResult  # noqa: E402
 from .reader import read_draft, read_file  # noqa: E402
