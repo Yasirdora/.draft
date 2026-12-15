@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://edraft.xyz/schemas/draft/1.1/script.schema.json",
+  "title": "Draft Screenplay Format 1.1 — script.json",
+  "description": "The script: its title page and its elements, in order (§7). Members not named here are allowed: an editor keeps them (§16). Rules a schema cannot express — unique ids, run order and bounds, lengths counted in UTF-16 units — are in the specification and are checked by a conforming reader.",
+  "type": "object",
+  "required": [
+    "titlePage",
+    "elements",
+    "nextId"
+  ],
+  "properties": {
+    "titlePage": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "$ref": "#/$defs/titleLine"
+      }
+    },
+    "elements": {
+      "type": "array",
+      "maxItems": 100000,
+      "items": {
+        "$ref": "#/$defs/element"
+      }
+    },
+    "nextId": {
+      "$ref": "#/$defs/id"
+    },
+    "ext": {
+      "$ref": "#/$defs/ext"
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+      "description": "An id (§3): 1 to 64 of A-Z a-z 0-9 _ -."
+    },
+    "ext": {
+      "type": "object",
+      "description": "Extension members (§17), keyed by a reverse domain name.",
+      "propertyNames": {
+        "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)+$"
+      },
+      "additionalProperties": {
+        "type": "object"
+      }
+    },
+    "run": {
+      "type": "object",
+      "required": [
+        "start",
+        "end",
+        "styles"
+      ],
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Where the span begins, in UTF-16 units."
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Where it ends, exclusive."
+        },
+        "styles": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "Bold",
+              "Italic",
+              "Underline",
+              "Strikeout",
+              "AllCaps",
+              "HiddenText"
+            ]
+          }
+        },
+        "highlight": {
+          "enum": [
+            "yellow"
+          ]
+        },
+        "revisionID": {
+          "type": "integer",
+          "description": "The revision set whose id is this integer in decimal (§11.1)."
+        },
+        "tagNumbers": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "runs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/run"
+      },
+      "description": "Sorted, non-overlapping, never empty, within the text (§7.4)."
+    },
+    "titleLine": {
+      "type": "object",
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "alignment": {
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ],
+          "description": "Absent means centred."
+        },
+        "runs": {
+          "$ref": "#/$defs/runs"
+        },
+        "ext": {
+          "$ref": "#/$defs/ext"
+        }
+      }
+    },
+    "element": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "enum": [
+            "scene",
+            "action",
+            "character",
+            "dialogue",
+            "parenthetical",
+            "transition",
+            "shot",
+            "general",
+            "centered",
+            "lyrics",
+            "actbreak",
+            "section",
+            "synopsis",
+            "pagebreak"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "description": "At most 1,000,000 UTF-16 units (§4.5)."
+        },
+        "runs": {
+          "$ref": "#/$defs/runs"
+        },
+        "dual": {
+          "type": "boolean"
+        },
+        "sceneNumber": {
+          "type": "string"
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "ext": {
+          "$ref": "#/$defs/ext"
+        }
+      }
+    }
+  }
+}

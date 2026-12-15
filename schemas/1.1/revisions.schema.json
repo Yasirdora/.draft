@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://edraft.xyz/schemas/draft/1.1/revisions.schema.json",
+  "title": "Draft Screenplay Format 1.1 — revisions.json",
+  "description": "Revision sets, oldest first; the last is the current issue (§11.1). Members not named here are allowed: an editor keeps them (§16). Rules a schema cannot express — unique ids, run order and bounds, lengths counted in UTF-16 units — are in the specification and are checked by a conforming reader.",
+  "type": "object",
+  "required": [
+    "sets",
+    "nextId"
+  ],
+  "properties": {
+    "sets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/set"
+      }
+    },
+    "nextId": {
+      "$ref": "#/$defs/id"
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+      "description": "An id (§3): 1 to 64 of A-Z a-z 0-9 _ -."
+    },
+    "timestamp": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$",
+      "description": "A timestamp (§3): RFC 3339 date-time in UTC."
+    },
+    "set": {
+      "type": "object",
+      "required": [
+        "id",
+        "colour",
+        "snapshot"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "colour": {
+          "type": "string",
+          "pattern": "^(((Double|Triple) )?(White|Blue|Pink|Yellow|Green|Goldenrod|Buff|Salmon|Cherry)|(White|Blue|Pink|Yellow|Green|Goldenrod|Buff|Salmon|Cherry) \\(pass ([4-9]|[1-9][0-9]+)\\))$"
+        },
+        "mark": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "snapshot": {
+          "type": "string",
+          "description": "A path under history/ (§11.3)."
+        }
+      }
+    }
+  }
+}

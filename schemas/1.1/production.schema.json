@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://edraft.xyz/schemas/draft/1.1/production.schema.json",
+  "title": "Draft Screenplay Format 1.1 — production.json",
+  "description": "Production state, locked scene numbers and pages, omissions, tags and print options (§11.2). Members not named here are allowed: an editor keeps them (§16). Rules a schema cannot express — unique ids, run order and bounds, lengths counted in UTF-16 units — are in the specification and are checked by a conforming reader.",
+  "type": "object",
+  "required": [
+    "state"
+  ],
+  "properties": {
+    "state": {
+      "enum": [
+        "development",
+        "prepared",
+        "issued",
+        "archived"
+      ]
+    },
+    "sceneNumbers": {
+      "type": "object",
+      "properties": {
+        "locked": {
+          "type": "boolean"
+        }
+      }
+    },
+    "pages": {
+      "type": "object",
+      "properties": {
+        "fingerprint": {
+          "type": "object",
+          "required": [
+            "paginator",
+            "paper",
+            "sha256"
+          ],
+          "properties": {
+            "paginator": {
+              "type": "string"
+            },
+            "paper": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "locks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "start",
+              "end"
+            ],
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "start": {
+                "$ref": "#/$defs/position"
+              },
+              "end": {
+                "$ref": "#/$defs/position"
+              }
+            }
+          }
+        }
+      }
+    },
+    "omissions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "number",
+          "elements"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "number": {
+            "type": "string"
+          },
+          "elements": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "issued": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "delivery": {
+      "type": "object",
+      "properties": {
+        "moreAndContinueds": {
+          "type": "boolean"
+        },
+        "sceneNumbersOnRight": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+      "description": "An id (§3): 1 to 64 of A-Z a-z 0-9 _ -."
+    },
+    "position": {
+      "type": "object",
+      "required": [
+        "element",
+        "offset"
+      ],
+      "properties": {
+        "element": {
+          "$ref": "#/$defs/id"
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://edraft.xyz/schemas/draft/1.1/notes.schema.json",
+  "title": "Draft Screenplay Format 1.1 — notes.json",
+  "description": "Note threads, each anchored to words in the script (§8, §13). Thread and message ids are unique across the whole part. Members not named here are allowed: an editor keeps them (§16). Rules a schema cannot express — unique ids, run order and bounds, lengths counted in UTF-16 units — are in the specification and are checked by a conforming reader.",
+  "type": "object",
+  "required": [
+    "threads",
+    "nextId"
+  ],
+  "properties": {
+    "threads": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/thread"
+      }
+    },
+    "nextId": {
+      "$ref": "#/$defs/id"
+    },
+    "ext": {
+      "$ref": "#/$defs/ext"
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+      "description": "An id (§3): 1 to 64 of A-Z a-z 0-9 _ -."
+    },
+    "ext": {
+      "type": "object",
+      "description": "Extension members (§17), keyed by a reverse domain name.",
+      "propertyNames": {
+        "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)+$"
+      },
+      "additionalProperties": {
+        "type": "object"
+      }
+    },
+    "timestamp": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$",
+      "description": "A timestamp (§3): RFC 3339 date-time in UTC."
+    },
+    "anchor": {
+      "type": "object",
+      "required": [
+        "element"
+      ],
+      "dependentRequired": {
+        "start": [
+          "end"
+        ],
+        "end": [
+          "start"
+        ]
+      },
+      "properties": {
+        "element": {
+          "$ref": "#/$defs/id"
+        },
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "quote": {
+          "type": "string"
+        },
+        "prefix": {
+          "type": "string"
+        },
+        "suffix": {
+          "type": "string"
+        }
+      }
+    },
+    "thread": {
+      "type": "object",
+      "required": [
+        "id",
+        "messages"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "anchor": {
+          "$ref": "#/$defs/anchor"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "messages": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/message"
+          }
+        },
+        "status": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "state"
+            ],
+            "properties": {
+              "state": {
+                "enum": [
+                  "open",
+                  "resolved"
+                ]
+              },
+              "by": {
+                "type": "string"
+              },
+              "at": {
+                "$ref": "#/$defs/timestamp"
+              }
+            }
+          }
+        },
+        "ext": {
+          "$ref": "#/$defs/ext"
+        }
+      }
+    },
+    "message": {
+      "type": "object",
+      "required": [
+        "id",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "by": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "colour": {
+          "enum": [
+            "blue",
+            "orange",
+            "green",
+            "purple",
+            "pink",
+            "teal",
+            "indigo",
+            "mint",
+            "cyan",
+            "brown"
+          ]
+        },
+        "at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "text": {
+          "type": "string"
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "properties": {
+            "fdx": {
+              "type": "string"
+            },
+            "pdf": {
+              "type": "string"
+            }
+          }
+        },
+        "ext": {
+          "$ref": "#/$defs/ext"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://edraft.xyz/schemas/draft/1.1/manifest.schema.json",
+  "title": "Draft Screenplay Format 1.1 — manifest.json",
+  "description": "What the file is and what is inside it (§6). Members not named here are allowed: an editor keeps them (§16). Rules a schema cannot express — unique ids, run order and bounds, lengths counted in UTF-16 units — are in the specification and are checked by a conforming reader.",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "minReader",
+    "writer",
+    "parts",
+    "fingerprints"
+  ],
+  "properties": {
+    "format": {
+      "const": "draft"
+    },
+    "version": {
+      "$ref": "#/$defs/version"
+    },
+    "minReader": {
+      "$ref": "#/$defs/version"
+    },
+    "writer": {
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      }
+    },
+    "title": {
+      "type": "string"
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "sha256",
+          "size"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "fingerprints": {
+      "type": "object",
+      "required": [
+        "script"
+      ],
+      "properties": {
+        "script": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "notes": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "script": {
+      "type": "string",
+      "pattern": "^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$",
+      "description": "The script identity (§6.4). Since 1.1."
+    },
+    "pageWords": {
+      "const": "de",
+      "description": "German page furniture (§6.5); absent means English. Since 1.1."
+    },
+    "ext": {
+      "$ref": "#/$defs/ext"
+    }
+  },
+  "$defs": {
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})$"
+    },
+    "ext": {
+      "type": "object",
+      "description": "Extension members (§17), keyed by a reverse domain name.",
+      "propertyNames": {
+        "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)+$"
+      },
+      "additionalProperties": {
+        "type": "object"
+      }
+    }
+  }
+}
