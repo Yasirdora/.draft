@@ -35,7 +35,7 @@ class MagicRule(unittest.TestCase):
             self.assertEqual(data[50:70], b"vnd.edraft.draft+zip")
 
     def test_rule_text(self) -> None:
-        rules = [line for line in MAGIC.read_text().splitlines() if line and not line.startswith("#")]
+        rules = [line for line in MAGIC.read_text(encoding="utf-8").splitlines() if line and not line.startswith("#")]
         self.assertEqual(rules, [
             "0\tstring\tPK\\003\\004",
             ">26\tstring\t\\x8\\0\\0\\0mimetypeapplication/",
@@ -43,7 +43,7 @@ class MagicRule(unittest.TestCase):
             "!:mime\tapplication/vnd.edraft.draft+zip",
             "!:ext\tdraft",
         ])
-        patch = (FOLDER / "libmagic.md").read_text()
+        patch = (FOLDER / "libmagic.md").read_text(encoding="utf-8")
         for line in rules[2:]:
             self.assertIn(line, patch)
 
@@ -64,8 +64,8 @@ class MagicRule(unittest.TestCase):
 
 class MediaType(unittest.TestCase):
     def test_template_matches_the_specification(self) -> None:
-        spec = (ROOT / "spec" / "draft-1.1.md").read_text()
-        template = (FOLDER / "iana-media-type.md").read_text()
+        spec = (ROOT / "spec" / "draft-1.1.md").read_text(encoding="utf-8")
+        template = (FOLDER / "iana-media-type.md").read_text(encoding="utf-8")
         self.assertIn("| Subtype name | vnd.edraft.draft+zip |", spec)
         self.assertIn("**Subtype name:** vnd.edraft.draft+zip", template)
         self.assertIn("`application/vnd.edraft.draft+zip` at offset 38", template)
@@ -73,15 +73,15 @@ class MediaType(unittest.TestCase):
         self.assertNotRegex(template, r"[\w.+-]+@[\w-]+\.[\w.]+", "no email address is published")
 
     def test_limits_quoted_from_the_specification(self) -> None:
-        spec = (ROOT / "spec" / "draft-1.1.md").read_text()
-        template = (FOLDER / "iana-media-type.md").read_text()
+        spec = (ROOT / "spec" / "draft-1.1.md").read_text(encoding="utf-8")
+        template = (FOLDER / "iana-media-type.md").read_text(encoding="utf-8")
         for limit in ("128 MiB", "512", "64 MiB", "200:1", "100,000", "1,000,000"):
             self.assertIn(limit, template)
         self.assertIn("| Compression ratio of a deflated entry | 200 : 1", spec)
 
     def test_no_email_in_any_draft(self) -> None:
         for path in FOLDER.glob("*.md"):
-            self.assertIsNone(re.search(r"[\w.+-]+@[\w-]+\.[a-z]{2,}", path.read_text()), path.name)
+            self.assertIsNone(re.search(r"[\w.+-]+@[\w-]+\.[a-z]{2,}", path.read_text(encoding="utf-8")), path.name)
 
 
 if __name__ == "__main__":
