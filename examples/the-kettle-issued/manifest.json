@@ -1,0 +1,57 @@
+{
+  "format": "draft",
+  "version": "1.1",
+  "minReader": "1.0",
+  "writer": {
+    "name": "draftformat (Python reference)",
+    "version": "0.1.0"
+  },
+  "title": "The Kettle",
+  "parts": [
+    {
+      "path": "script.json",
+      "sha256": "fedbdc90b0b4ba00b3e33c257e9905c6212558c7e3b7041060e483756a89839b",
+      "size": 3990
+    },
+    {
+      "path": "notes.json",
+      "sha256": "bc651c544561656c990e268085d5c20677c65d7abf9f538fe1e6522f95b60d41",
+      "size": 1354
+    },
+    {
+      "path": "script.fountain",
+      "sha256": "9971d16f5f55c45c1bb2d0536ae3166ede6f2f8e2288237a02e8e5d53f80890b",
+      "size": 981
+    },
+    {
+      "path": "revisions.json",
+      "sha256": "2caaef2b2cc2c0395eee8b06be7d55e58ca031a4768fbe3232e8478783eb1a49",
+      "size": 386
+    },
+    {
+      "path": "production.json",
+      "sha256": "ee0541cd4894d1f52e13b1e408a4df999f699d0aad434977ecb6b33c97db105f",
+      "size": 633
+    },
+    {
+      "path": "history/1.json",
+      "sha256": "333355bd7659b6776ee66ebb3eee90db8aa09920fed61eca8aa1ef66cc3df5c9",
+      "size": 3566
+    },
+    {
+      "path": "history/2.json",
+      "sha256": "07c311ed50bb3812b70c01eb4a88ed71516cd5fa966c04bcabf8a4d2a66210f1",
+      "size": 4492
+    },
+    {
+      "path": "history/prepared.json",
+      "sha256": "2f670ef51ac74d59a16ec71c5982bc039e29b5d4a9f439496deedbcb0b9317d2",
+      "size": 3573
+    }
+  ],
+  "fingerprints": {
+    "script": "0805282c83d5c5cf94cf98fd80bee148d272c008e5a34bbf67403d0b92871ff2",
+    "notes": "4ea702dc889d26fa2ae805a87451b033edbaa7f6cfdf45a28b8af56f675d16d3"
+  },
+  "script": "6f1c2a9e-3b47-4d5a-9e21-7c0d8b4f5a13"
+}

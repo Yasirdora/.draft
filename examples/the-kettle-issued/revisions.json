@@ -1,0 +1,21 @@
+{
+  "sets": [
+    {
+      "id": "1",
+      "colour": "White",
+      "mark": "*",
+      "name": "White draft",
+      "at": "2026-09-01T12:00:00Z",
+      "snapshot": "history/1.json"
+    },
+    {
+      "id": "2",
+      "colour": "Blue",
+      "mark": "*",
+      "name": "Blue revisions",
+      "at": "2026-09-20T10:00:00Z",
+      "snapshot": "history/2.json"
+    }
+  ],
+  "nextId": "3"
+}

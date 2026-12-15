@@ -1,0 +1,66 @@
+{
+  "threads": [
+    {
+      "id": "1",
+      "anchor": {
+        "element": "9",
+        "start": 25,
+        "end": 37,
+        "quote": "doesn’t move",
+        "prefix": "screams. Mara ",
+        "suffix": "."
+      },
+      "label": "Performance",
+      "messages": [
+        {
+          "id": "2",
+          "by": "Dana Reyes",
+          "role": "Director",
+          "colour": "orange",
+          "at": "2026-09-18T10:02:00Z",
+          "text": "Too still? She should flinch."
+        },
+        {
+          "id": "3",
+          "by": "Sam Okafor",
+          "role": "Writer",
+          "colour": "blue",
+          "at": "2026-09-18T11:40:00Z",
+          "text": "She’s frozen. That’s the beat."
+        }
+      ],
+      "status": [
+        {
+          "state": "resolved",
+          "by": "Dana Reyes",
+          "at": "2026-09-18T12:15:00Z"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "anchor": {
+        "element": "5"
+      },
+      "messages": [
+        {
+          "id": "5",
+          "by": "Sam Okafor",
+          "colour": "blue",
+          "at": "2026-09-19T09:00:00Z",
+          "text": "Could we open on the letter instead?"
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "messages": [
+        {
+          "id": "7",
+          "text": "Does Jonah ever come inside?"
+        }
+      ]
+    }
+  ],
+  "nextId": "8"
+}

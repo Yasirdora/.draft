@@ -1,0 +1,32 @@
+{
+  "format": "draft",
+  "version": "1.1",
+  "minReader": "1.0",
+  "writer": {
+    "name": "draftformat (Python reference)",
+    "version": "0.1.0"
+  },
+  "title": "The Kettle",
+  "parts": [
+    {
+      "path": "script.json",
+      "sha256": "bef621226c97eddfb95fe0a830cf8848d7f57f5d4ee78e224a5cc7138535cdb4",
+      "size": 3154
+    },
+    {
+      "path": "notes.json",
+      "sha256": "bc651c544561656c990e268085d5c20677c65d7abf9f538fe1e6522f95b60d41",
+      "size": 1354
+    },
+    {
+      "path": "script.fountain",
+      "sha256": "f4927690c30c345aa4dca35be75ae15a2dcc586158414056abb81335bbb87094",
+      "size": 884
+    }
+  ],
+  "fingerprints": {
+    "script": "9d4fe2fb183cca7f1ce8537331fc2808e7e32f1211ac559aa0f5620e36e6c675",
+    "notes": "4ea702dc889d26fa2ae805a87451b033edbaa7f6cfdf45a28b8af56f675d16d3"
+  },
+  "script": "6f1c2a9e-3b47-4d5a-9e21-7c0d8b4f5a13"
+}

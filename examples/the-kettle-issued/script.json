@@ -1,0 +1,217 @@
+{
+  "titlePage": [
+    {
+      "key": "Title",
+      "text": "The Kettle",
+      "runs": [
+        {
+          "start": 0,
+          "end": 10,
+          "styles": [
+            "AllCaps"
+          ]
+        }
+      ]
+    },
+    {
+      "text": ""
+    },
+    {
+      "key": "Credit",
+      "text": "written by"
+    },
+    {
+      "key": "Author",
+      "text": "Sam Okafor"
+    },
+    {
+      "text": ""
+    },
+    {
+      "key": "Contact",
+      "text": "sam@example.com",
+      "alignment": "left"
+    }
+  ],
+  "elements": [
+    {
+      "id": "1",
+      "type": "section",
+      "text": "Act one",
+      "depth": 1
+    },
+    {
+      "id": "2",
+      "type": "synopsis",
+      "text": "A letter nobody wants to open."
+    },
+    {
+      "id": "3",
+      "type": "scene",
+      "text": "INT. KITCHEN - NIGHT",
+      "sceneNumber": "1"
+    },
+    {
+      "id": "4",
+      "type": "action",
+      "text": "A narrow kitchen. One window, black with rain. The kettle on the stove begins to tick as it heats.",
+      "runs": [
+        {
+          "start": 51,
+          "end": 57,
+          "styles": [],
+          "tagNumbers": [
+            1
+          ]
+        }
+      ],
+      "ext": {
+        "com.example.writer": {
+          "mood": "quiet"
+        }
+      }
+    },
+    {
+      "id": "5",
+      "type": "action",
+      "text": "MARA (40s), coat still on, sits at the table with an unopened letter."
+    },
+    {
+      "id": "6",
+      "type": "character",
+      "text": "MARA"
+    },
+    {
+      "id": "7",
+      "type": "parenthetical",
+      "text": "(to the letter)"
+    },
+    {
+      "id": "8",
+      "type": "dialogue",
+      "text": "Not yet."
+    },
+    {
+      "id": "9",
+      "type": "action",
+      "text": "The kettle screams. Mara doesn’t move.",
+      "runs": [
+        {
+          "start": 11,
+          "end": 18,
+          "styles": [
+            "Bold"
+          ]
+        },
+        {
+          "start": 25,
+          "end": 37,
+          "styles": [],
+          "highlight": "yellow"
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "type": "character",
+      "text": "JONAH (O.S.)"
+    },
+    {
+      "id": "b",
+      "type": "dialogue",
+      "text": "Mara? It’s been boiling for a minute.",
+      "runs": [
+        {
+          "start": 11,
+          "end": 36,
+          "styles": [],
+          "revisionID": 2
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "type": "character",
+      "text": "MARA"
+    },
+    {
+      "id": "d",
+      "type": "dialogue",
+      "text": "I know."
+    },
+    {
+      "id": "e",
+      "type": "character",
+      "text": "JONAH (O.S.)",
+      "dual": true
+    },
+    {
+      "id": "f",
+      "type": "dialogue",
+      "text": "Then turn it off."
+    },
+    {
+      "id": "g",
+      "type": "action",
+      "text": "She turns the letter over instead. Steam fogs the window.",
+      "runs": [
+        {
+          "start": 26,
+          "end": 33,
+          "styles": [
+            "Italic"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l",
+      "type": "scene",
+      "text": "INT. HALLWAY - NIGHT",
+      "runs": [
+        {
+          "start": 0,
+          "end": 20,
+          "styles": [],
+          "revisionID": 2
+        }
+      ],
+      "sceneNumber": "1A"
+    },
+    {
+      "id": "m",
+      "type": "action",
+      "text": "Jonah pauses at the door, listening to the kettle.",
+      "runs": [
+        {
+          "start": 0,
+          "end": 50,
+          "styles": [],
+          "revisionID": 2
+        }
+      ]
+    },
+    {
+      "id": "h",
+      "type": "transition",
+      "text": "CUT TO:"
+    },
+    {
+      "id": "i",
+      "type": "scene",
+      "text": "EXT. GARDEN - CONTINUOUS",
+      "sceneNumber": "2"
+    },
+    {
+      "id": "j",
+      "type": "action",
+      "text": "Rain on the cabbages. JONAH (40s) stands under the eaves with two cups, waiting for the kettle to stop."
+    },
+    {
+      "id": "k",
+      "type": "centered",
+      "text": "THE END"
+    }
+  ],
+  "nextId": "n"
+}

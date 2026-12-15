@@ -1,0 +1,36 @@
+{
+  "state": "issued",
+  "sceneNumbers": {
+    "locked": true
+  },
+  "pages": {
+    "fingerprint": {
+      "paginator": "example-paginator 1",
+      "paper": "us-letter",
+      "sha256": "0f8e7d6c5b4a39281706f5e4d3c2b1a09f8e7d6c5b4a39281706f5e4d3c2b1a0"
+    },
+    "locks": [
+      {
+        "label": "1",
+        "start": {
+          "element": "1",
+          "offset": 0
+        },
+        "end": {
+          "element": "k",
+          "offset": 7
+        }
+      }
+    ]
+  },
+  "tags": [
+    {
+      "id": "1",
+      "label": "Kettle"
+    }
+  ],
+  "delivery": {
+    "moreAndContinueds": true,
+    "sceneNumbersOnRight": true
+  }
+}
