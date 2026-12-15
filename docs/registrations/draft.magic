@@ -1,0 +1,9 @@
+# Magic for file(1) and libmagic: the Draft Screenplay Format (.draft).
+# Specification: https://github.com/Yasirdora/.draft/blob/main/spec/draft-1.1.md#18-recognising-a-draft-file
+# A ZIP archive whose first entry, stored, is named "mimetype" (8 bytes, no extra field) and holds
+# the media type, as EPUB and OpenDocument do. Test with: file -m draft.magic FILE
+0	string	PK\003\004
+>26	string	\x8\0\0\0mimetypeapplication/
+>>50	string	vnd.edraft.draft+zip	Draft Screenplay Format
+!:mime	application/vnd.edraft.draft+zip
+!:ext	draft

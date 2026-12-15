@@ -85,6 +85,7 @@ development, the same script in production after its Blue revisions.
 | [docs/primer.md](docs/primer.md) | What the format is and why it is built this way. |
 | [docs/implementers-guide.md](docs/implementers-guide.md) | How to build a reader or a writer, and what is easy to get wrong. |
 | [docs/conversions.md](docs/conversions.md) | How the reference implementation converts to and from Final Draft and Fountain, and what each direction loses. |
+| [docs/registrations/](docs/registrations/) | Drafts of the IANA media-type registration, a Library of Congress format description and a `file(1)` magic rule. Not yet submitted. |
 | [schemas/1.1/](schemas/1.1/) | JSON Schemas (draft 2020-12) for every JSON part. |
 | [conformance/](conformance/) | The conformance suite: 58 cases and vectors, as plain data. |
 | [python/](python/) | A reference reader and canonical writer in standard-library Python, written from the specification alone, with converters to and from FDX and Fountain. It passes the whole suite. |
